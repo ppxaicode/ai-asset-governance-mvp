@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 账号凭证与订阅治理平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <p class="eyebrow">MVP Dashboard</p>
+        <h1>AI 账号凭证与订阅治理平台</h1>
+        <p class="muted">把团队散落的 AI 账号、订阅、Key、预算与风险拉进同一个治理台账。</p>
+      </div>
+      <div class="panel stack-sm">
+        <h3>本周建议动作</h3>
+        <ul id="actions" class="action-list"></ul>
+      </div>
+      <div class="panel stack-sm">
+        <h3>筛选</h3>
+        <label class="field-label">风险等级</label>
+        <select id="riskFilter" class="input"><option value="全部">全部</option><option value="高">高</option><option value="中">中</option><option value="低">低</option></select>
+        <label class="field-label">状态</label>
+        <select id="statusFilter" class="input"><option value="全部">全部</option><option value="正常">正常</option><option value="即将到期">即将到期</option><option value="受限">受限</option><option value="异常">异常</option></select>
+        <label class="field-label">搜索</label>
+        <input id="keywordFilter" class="input" placeholder="搜索供应商 / owner / fallback" />
+      </div>
+    </aside>
+    <main class="content">
+      <section class="hero panel">
+        <div>
+          <p class="badge">治理看板</p>
+          <h2>团队 AI 资产一屏可见</h2>
+          <p class="muted">聚合 OpenAI、Anthropic、OpenRouter、本地模型和 Copilot 等资产，盯住费用、续费、权限和回退链路。</p>
+        </div>
+        <div class="hero-metrics">
+          <div><span>可节省成本</span><strong id="savingPotential">-</strong></div>
+          <div><span>浪费席位</span><strong id="wastedSeats">-</strong></div>
+        </div>
+      </section>
+      <section class="overview-grid" id="overviewGrid"></section>
+      <section class="layout-grid">
+        <div class="panel table-panel">
+          <div class="section-head"><div><p class="eyebrow">资产台账</p><h3>账号 / Key / 订阅</h3></div><div class="table-summary" id="tableSummary"></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>供应商</th><th>资产名称</th><th>负责人</th><th>状态</th><th>续费日期</th><th>月成本</th><th>风险</th><th>Fallback</th></tr></thead>
+              <tbody id="assetTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="stack-lg">
+          <section class="panel"><div class="section-head"><div><p class="eyebrow">风险提醒</p><h3>优先处理</h3></div></div><div id="alerts" class="stack-sm"></div></section>
+          <section class="panel"><div class="section-head"><div><p class="eyebrow">治理洞察</p><h3>管理层摘要</h3></div></div><div id="insights" class="insight-grid"></div></section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
